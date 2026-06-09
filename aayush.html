@@ -1,0 +1,98 @@
+<html>
+<head>
+    <title>Quiz Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .quiz-box {
+            width: 400px;
+            margin: auto;
+            border: 2px solid black;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            margin: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-box">
+        <h2 id="question">Question</h2>
+
+        <button onclick="checkAnswer('A')" id="A"></button><br>
+        <button onclick="checkAnswer('B')" id="B"></button><br>
+        <button onclick="checkAnswer('C')" id="C"></button><br>
+        <button onclick="checkAnswer('D')" id="D"></button>
+
+        <h3 id="score"></h3>
+    </div>
+
+<script>
+const quiz = [
+{
+    question: "What does HTML stand for?",
+    A: "Hyper Text Markup Language",
+    B: "High Text Machine Language",
+    C: "Home Tool Markup Language",
+    D: "Hyper Tool Markup Language",
+    answer: "A"
+},
+{
+    question: "Which language is used for styling websites?",
+    A: "Python",
+    B: "CSS",
+    C: "Java",
+    D: "C++",
+    answer: "B"
+},
+{
+    question: "Which language is used to make websites interactive?",
+    A: "JavaScript",
+    B: "HTML",
+    C: "CSS",
+    D: "Excel",
+    answer: "A"
+}
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText = quiz[current].question;
+    document.getElementById("A").innerText = quiz[current].A;
+    document.getElementById("B").innerText = quiz[current].B;
+    document.getElementById("C").innerText = quiz[current].C;
+    document.getElementById("D").innerText = quiz[current].D;
+}
+
+function checkAnswer(choice) {
+    if(choice === quiz[current].answer){
+        score++;
+    }
+
+    current++;
+
+    if(current < quiz.length){
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-box").innerHTML =
+        "<h2>Quiz Finished!</h2><h3>Your Score: "
+        + score + "/" + quiz.length + "</h3>";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
